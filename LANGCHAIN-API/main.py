@@ -11,7 +11,7 @@ from urllib.parse import quote_plus
 
 app = FastAPI()
 
-# Loglama ayarları
+# Logging settings
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 

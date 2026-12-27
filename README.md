@@ -9,7 +9,7 @@ This project provides a FastAPI application that allows users to query an Oracle
 * Utilizes LangChain's `SQLDatabaseToolkit` and `create_sql_agent` for database interaction.
 * Uses OpenAI's `gpt-4` model for natural language understanding.
 * Built with FastAPI for easy API deployment.
-* Dockerized for simplified setup and deployment[cite: 1].
+* Dockerized for simplified setup and deployment.
 
 ## Technologies Used
 
@@ -18,7 +18,7 @@ This project provides a FastAPI application that allows users to query an Oracle
 * LangChain
 * OpenAI API
 * Oracle Database
-* Docker [cite: 1]
+* Docker
 * Uvicorn
 * Oracledb driver
 
@@ -27,7 +27,7 @@ This project provides a FastAPI application that allows users to query an Oracle
 1.  **Prerequisites:**
     * Docker and Docker Compose installed.
     * An existing Oracle database running.
-    * An external Docker network (`oracle-network` in this case) that the Oracle database container is connected to[cite: 1]. Adjust `docker-compose.yaml` if your network name differs.
+    * An external Docker network (`oracle-network` in this case) that the Oracle database container is connected to. Adjust `docker-compose.yaml` if your network name differs.
     * An OpenAI API Key.
 
 2.  **Clone the repository (Optional - if you were to put this code in a repo):**
@@ -37,13 +37,13 @@ This project provides a FastAPI application that allows users to query an Oracle
     ```
 
 3.  **Configure Environment Variables:**
-    Update the `environment` section in the `docker-compose.yaml` file with your actual Oracle database credentials and OpenAI API key[cite: 1]:
+    Update the `environment` section in the `docker-compose.yaml` file with your actual Oracle database credentials and OpenAI API key:
     ```yaml
     environment:
-      - ORACLE_USER=<Your_Oracle_Username> # e.g., C##PARKING [cite: 1]
-      - ORACLE_PASSWORD=<Your_Oracle_Password> # e.g., MyPassword123 [cite: 1]
-      - ORACLE_DSN=<Your_Oracle_DSN> # e.g., oracle-xe/XE [cite: 1]
-      - OPENAI_API_KEY=<Your_OpenAI_API_Key> [cite: 1]
+      - ORACLE_USER=<Your_Oracle_Username> # e.g., C##PARKING
+      - ORACLE_PASSWORD=<Your_Oracle_Password>
+      - ORACLE_DSN=<Your_Oracle_DSN> # e.g., oracle-xe/XE
+      - OPENAI_API_KEY=<Your_OpenAI_API_Key>
     ```
     *(Note: For production, consider using more secure methods for handling secrets, like Docker secrets or environment files.)*
 
@@ -51,7 +51,7 @@ This project provides a FastAPI application that allows users to query an Oracle
     ```bash
     docker-compose up --build -d
     ```
-    This command builds the Docker image based on the `Dockerfile` (implicitly using the current directory `.` [cite: 1]) and starts the `langchain-api` service in detached mode. The API will be accessible on port 8001 of your host machine[cite: 1].
+    This command builds the Docker image based on the `Dockerfile` (implicitly using the current directory `.`) and starts the `langchain-api` service in detached mode. The API will be accessible on port 8001 of your host machine.
 
 ## Usage
 

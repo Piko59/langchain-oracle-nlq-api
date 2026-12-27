@@ -6,6 +6,8 @@ from langchain.agents import create_sql_agent
 from langchain.agents.agent_toolkits import SQLDatabaseToolkit
 from langchain.sql_database import SQLDatabase
 import logging
+import os
+from urllib.parse import quote_plus
 
 app = FastAPI()
 
@@ -13,8 +15,11 @@ app = FastAPI()
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
-# Oracle DB configuration using LangChain's SQLDatabase(EDIT THIS AREA!!!)
-db_uri = "oracle+oracledb://C##PARKING:MyPassword123@oracle-xe:1521/XE"
+# Oracle DB configuration using LangChain's SQLDatabase (values come from environment variables)
+oracle_user = quote_plus(os.environ["ORACLE_USER"])
+oracle_password = quote_plus(os.environ["ORACLE_PASSWORD"])
+oracle_dsn = os.getenv("ORACLE_DSN", "oracle-xe:1521/XE")
+db_uri = f"oracle+oracledb://{oracle_user}:{oracle_password}@{oracle_dsn}"
 db = SQLDatabase.from_uri(db_uri)
 
 # Langchain LLM setup
